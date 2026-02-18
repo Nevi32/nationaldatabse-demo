@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leather Value Chain HQ — Kenya</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Syne:wght@400;600;700;800&display=swap');
+
+  :root {
+    --bg: #f5f3ef;
+    --surface: #ffffff;
+    --surface2: #f9f8f6;
+    --border: rgba(0,0,0,0.08);
+    --border2: rgba(0,0,0,0.14);
+    --accent: #a07840;
+    --accent2: #4e8c3a;
+    --accent3: #2563eb;
+    --text: #1a1a18;
+    --muted: #6b7280;
+    --danger: #dc2626;
+    --warning: #d97706;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 28px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .logo-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-img {
+    height: 36px;
+    width: auto;
+    border-radius: 6px;
+    object-fit: contain;
+    background: #f5f3ef;
+    padding: 3px 6px;
+    border: 1px solid var(--border2);
+  }
+
+  .divider-v {
+    width: 1px;
+    height: 28px;
+    background: var(--border2);
+  }
+
+  .title-block h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .title-block p {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .live-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent2);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .clock {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    gap: 2px;
+    padding: 10px 28px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+
+  .tab {
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 1px solid transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+    white-space: nowrap;
+    background: none;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .tab:hover { color: var(--text); border-color: var(--border2); }
+  .tab.active { color: var(--accent); border-color: var(--accent); background: rgba(200,169,110,0.08); }
+
+  /* LAYOUT */
+  .layout {
+    display: grid;
+    grid-template-columns: 320px 1fr 300px;
+    gap: 0;
+    height: calc(100vh - 100px);
+  }
+
+  /* SIDEBAR LEFT */
+  .sidebar-left {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .sidebar-right {
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* MAP CENTER */
+  .map-center {
+    position: relative;
+    background: #eae8e3;
+  }
+
+  #map {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* PANEL CARDS */
+  .card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .card-badge {
+    font-size: 9px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.06em;
+  }
+
+  .badge-green { background: rgba(127,176,105,0.15); color: var(--accent2); border: 1px solid rgba(127,176,105,0.3); }
+  .badge-gold { background: rgba(200,169,110,0.15); color: var(--accent); border: 1px solid rgba(200,169,110,0.3); }
+  .badge-blue { background: rgba(74,158,255,0.15); color: var(--accent3); border: 1px solid rgba(74,158,255,0.3); }
+
+  .card-body { padding: 12px 14px; }
+
+  /* STAT ROWS */
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-row:last-child { border-bottom: none; }
+
+  .stat-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  .stat-value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  .stat-value.gold { color: var(--accent); }
+  .stat-value.green { color: var(--accent2); }
+  .stat-value.blue { color: var(--accent3); }
+
+  /* PLAYER LIST */
+  .player-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .player-item:hover { padding-left: 4px; }
+  .player-item:last-child { border-bottom: none; }
+
+  .player-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .player-info { flex: 1; min-width: 0; }
+
+  .player-name {
+    font-size: 11px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .player-sub {
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  .player-count {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  /* TIMELINE / EVENTS */
+  .event-item {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .event-item:last-child { border-bottom: none; }
+
+  .event-time {
+    font-size: 9px;
+    color: var(--muted);
+    white-space: nowrap;
+    margin-top: 1px;
+    min-width: 45px;
+  }
+
+  .event-text { font-size: 10px; color: var(--text); line-height: 1.5; }
+  .event-tag { font-size: 9px; color: var(--accent); display: block; margin-top: 2px; }
+
+  /* MAP CONTROLS */
+  .map-overlay {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .map-btn {
+    background: rgba(255,255,255,0.94);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+
+  .map-btn:hover, .map-btn.active { border-color: var(--accent); color: var(--accent); }
+
+  .map-legend {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    z-index: 10;
+    background: rgba(255,255,255,0.94);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    padding: 12px 14px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .legend-title {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+    font-size: 10px;
+    color: var(--text);
+  }
+
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  /* PROGRESS BARS */
+  .prog-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+
+  .prog-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  /* TRACKING TABLE */
+  .track-row {
+    display: grid;
+    grid-template-columns: 1fr 70px 60px;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+  }
+
+  .track-row:last-child { border-bottom: none; }
+  .track-row.header { color: var(--muted); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .track-name { font-size: 10px; color: var(--text); }
+  .track-date { font-size: 9px; color: var(--muted); }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 4px;
+  }
+
+  .status-text { font-size: 9px; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+  /* SECTION VIEWS */
+  .view { display: none; }
+  .view.active { display: grid; }
+
+  .full-view {
+    display: none;
+    padding: 24px 28px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    overflow-y: auto;
+    height: calc(100vh - 100px);
+  }
+
+  .full-view.active { display: grid; }
+
+  /* CHAIN FLOW */
+  .chain-view {
+    display: none;
+    padding: 24px 28px;
+    overflow-y: auto;
+    height: calc(100vh - 100px);
+  }
+
+  .chain-view.active { display: block; }
+
+  .chain-flow {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    overflow-x: auto;
+    padding-bottom: 20px;
+  }
+
+  .chain-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 140px;
+  }
+
+  .chain-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: center;
+    width: 130px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .chain-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+  .chain-icon {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+
+  .chain-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+  }
+
+  .chain-count {
+    font-size: 9px;
+    color: var(--accent);
+    margin-top: 4px;
+  }
+
+  .chain-arrow {
+    display: flex;
+    align-items: center;
+    padding-top: 20px;
+    color: var(--muted);
+    font-size: 18px;
+  }
+
+  /* UPCOMING EVENTS */
+  .upcoming-item {
+    display: flex;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .upcoming-date {
+    text-align: center;
+    min-width: 38px;
+  }
+
+  .up-day {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .up-month {
+    font-size: 9px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .upcoming-info h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .upcoming-info p { font-size: 9px; color: var(--muted); }
+
+  /* HEATMAP TOGGLE */
+  .heat-controls {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .heat-btn {
+    background: rgba(255,255,255,0.94);
+    border: 1px solid var(--border2);
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  .heat-btn.active { border-color: var(--accent); color: var(--accent); }
+
+  .heat-swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+  }
+
+  /* METRIC CARD */
+  .metric-big {
+    padding: 16px;
+    text-align: center;
+  }
+
+  .metric-number {
+    font-family: 'Instrument Serif', serif;
+    font-size: 42px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .metric-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ANIM */
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card { animation: fadeSlide 0.4s ease both; }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="logo-group">
+      <img class="logo-img" src="https://res.cloudinary.com/dpymwa41m/image/upload/v1771358511/company-logos/v8bob4kokxgesbtv6ehv.jpg" alt="Imfuyo" onerror="this.style.display='none'">
+      <div class="divider-v"></div>
+      <img class="logo-img" src="https://res.cloudinary.com/dpymwa41m/image/upload/v1771395675/images_3_fi21cw.jpg" alt="KLDC" onerror="this.style.display='none'">
+    </div>
+    <div class="divider-v"></div>
+    <div class="title-block">
+      <h1>Leather Chain HQ</h1>
+      <p>Kenya Livestock & Leather Value Chain Intelligence</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="live-badge">
+      <div class="live-dot"></div>
+      Live Tracking
+    </div>
+    <div class="clock" id="clock">--:--:--</div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="nav-tabs">
+  <button class="tab active" onclick="switchTab('map')">🗺 Heatmap Overview</button>
+  <button class="tab" onclick="switchTab('chain')">🔗 Value Chain</button>
+  <button class="tab" onclick="switchTab('players')">👥 Players</button>
+  <button class="tab" onclick="switchTab('tracking')">📡 Tracking Sim</button>
+</div>
+
+<!-- MAP VIEW -->
+<div id="tab-map" class="view active" style="display:grid; grid-template-columns: 320px 1fr 300px; height: calc(100vh - 100px);">
+
+  <!-- LEFT SIDEBAR -->
+  <div class="sidebar-left">
+
+    <!-- Chain Overview Stats -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Chain Overview</span>
+        <span class="card-badge badge-green">Live</span>
+      </div>
+      <div class="card-body">
+        <div class="stat-row">
+          <span class="stat-label">Total Responses</span>
+          <span class="stat-value gold">15</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Active Farmers</span>
+          <span class="stat-value green">4,280</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Livestock Tracked</span>
+          <span class="stat-value blue">23,416</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Monthly Turnover</span>
+          <span class="stat-value gold">KES 8.4M</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Abattoirs Active</span>
+          <span class="stat-value">7</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Pending Exports</span>
+          <span class="stat-value">3</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Value Chain Players -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Chain Players</span>
+        <span class="card-badge badge-gold">8 Types</span>
+      </div>
+      <div class="card-body" style="padding: 4px 14px;">
+        <div class="player-item" onclick="focusLayer('farmers')">
+          <div class="player-dot" style="background:#7fb069"></div>
+          <div class="player-info">
+            <div class="player-name">Rural Farmers & Livestock</div>
+            <div class="player-sub">Primary Producer · 4 surveys</div>
+          </div>
+          <div class="player-count">4</div>
+        </div>
+        <div class="player-item" onclick="focusLayer('buyers')">
+          <div class="player-dot" style="background:#c8a96e"></div>
+          <div class="player-info">
+            <div class="player-name">Livestock Buyers & Sellers</div>
+            <div class="player-sub">Market Operator · 2 surveys</div>
+          </div>
+          <div class="player-count">2</div>
+        </div>
+        <div class="player-item" onclick="focusLayer('traders')">
+          <div class="player-dot" style="background:#4a9eff"></div>
+          <div class="player-info">
+            <div class="player-name">Livestock Traders</div>
+            <div class="player-sub">Intermediary · 0 surveys</div>
+          </div>
+          <div class="player-count">0</div>
+        </div>
+        <div class="player-item" onclick="focusLayer('abattoirs')">
+          <div class="player-dot" style="background:#ef4444"></div>
+          <div class="player-info">
+            <div class="player-name">Slaughterhouses & Abattoirs</div>
+            <div class="player-sub">Processor · 1 survey</div>
+          </div>
+          <div class="player-count">1</div>
+        </div>
+        <div class="player-item" onclick="focusLayer('collectors')">
+          <div class="player-dot" style="background:#f59e0b"></div>
+          <div class="player-info">
+            <div class="player-name">Hide & Skin Collectors</div>
+            <div class="player-sub">Collector · 1 survey</div>
+          </div>
+          <div class="player-count">1</div>
+        </div>
+        <div class="player-item" onclick="focusLayer('tanners')">
+          <div class="player-dot" style="background:#a855f7"></div>
+          <div class="player-info">
+            <div class="player-name">Tanners & Processors</div>
+            <div class="player-sub">Processor · 1 survey</div>
+          </div>
+          <div class="player-count">1</div>
+        </div>
+        <div class="player-item" onclick="focusLayer('producers')">
+          <div class="player-dot" style="background:#06b6d4"></div>
+          <div class="player-info">
+            <div class="player-name">Leather Goods Producers</div>
+            <div class="player-sub">Manufacturer · 1 survey</div>
+          </div>
+          <div class="player-count">1</div>
+        </div>
+        <div class="player-item" onclick="focusLayer('exporters')">
+          <div class="player-dot" style="background:#ec4899"></div>
+          <div class="player-info">
+            <div class="player-name">Marketers & Exporters</div>
+            <div class="player-sub">Exporter · 1 survey</div>
+          </div>
+          <div class="player-count">1</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upcoming Market Days -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Upcoming Markets</span>
+        <span class="card-badge badge-blue">Scheduled</span>
+      </div>
+      <div class="card-body" style="padding: 4px 14px;">
+        <div class="upcoming-item">
+          <div class="upcoming-date">
+            <div class="up-day">22</div>
+            <div class="up-month">Feb</div>
+          </div>
+          <div class="upcoming-info">
+            <h4>Karatina Livestock Market</h4>
+            <p>~1,200 animals expected · Central Kenya</p>
+          </div>
+        </div>
+        <div class="upcoming-item">
+          <div class="upcoming-date">
+            <div class="up-day">25</div>
+            <div class="up-month">Feb</div>
+          </div>
+          <div class="upcoming-info">
+            <h4>Eldoret Thursday Market</h4>
+            <p>~800 cattle · Rift Valley</p>
+          </div>
+        </div>
+        <div class="upcoming-item">
+          <div class="upcoming-date">
+            <div class="up-day">01</div>
+            <div class="up-month">Mar</div>
+          </div>
+          <div class="upcoming-info">
+            <h4>Garissa Camel & Cattle Fair</h4>
+            <p>~2,000 animals · North East</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MAP -->
+  <div class="map-center">
+    <div id="map"></div>
+
+    <!-- Layer Controls -->
+    <div class="map-overlay">
+      <button class="map-btn active" onclick="toggleHeatmap('all')">All Layers</button>
+      <button class="map-btn" onclick="toggleHeatmap('farmers')">🟢 Farmers</button>
+      <button class="map-btn" onclick="toggleHeatmap('abattoirs')">🔴 Abattoirs</button>
+      <button class="map-btn" onclick="toggleHeatmap('markets')">🟡 Markets</button>
+      <button class="map-btn" onclick="toggleHeatmap('tanneries')">🟣 Tanneries</button>
+    </div>
+
+    <!-- Heat type controls -->
+    <div class="heat-controls">
+      <div class="heat-btn active" onclick="setHeatType('density')">
+        <span class="heat-swatch" style="background: linear-gradient(to right, blue, lime, red)"></span>
+        Livestock Density
+      </div>
+      <div class="heat-btn" onclick="setHeatType('activity')">
+        <span class="heat-swatch" style="background: linear-gradient(to right, #c8a96e, #ef4444)"></span>
+        Market Activity
+      </div>
+      <div class="heat-btn" onclick="setHeatType('hides')">
+        <span class="heat-swatch" style="background: linear-gradient(to right, #4a9eff, #7fb069)"></span>
+        Hide Flow
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="map-legend">
+      <div class="legend-title">Map Legend</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#7fb069"></div>Farmer Cluster</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#c8a96e"></div>Market Hub</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div>Abattoir</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#a855f7"></div>Tannery</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#4a9eff"></div>Export Point</div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDEBAR -->
+  <div class="sidebar-right">
+
+    <!-- Current Turnover -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Current Turnover</span>
+        <span class="card-badge badge-gold">Feb 2025</span>
+      </div>
+      <div class="metric-big">
+        <div class="metric-number">8.4M</div>
+        <div class="metric-label">Kenya Shillings / Month</div>
+      </div>
+      <div class="card-body" style="padding-top: 0;">
+        <div class="stat-row">
+          <span class="stat-label">Hides Processed</span>
+          <span class="stat-value">3,240</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Avg Hide Value</span>
+          <span class="stat-value green">KES 1,200</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Export Revenue</span>
+          <span class="stat-value gold">KES 2.1M</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Wet-Blue Bales</span>
+          <span class="stat-value blue">142</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pending Exports -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Pending Exports</span>
+        <span class="card-badge badge-blue">3 Active</span>
+      </div>
+      <div class="card-body" style="padding: 4px 14px;">
+        <div class="track-row header">
+          <span>Shipment</span>
+          <span>Date</span>
+          <span>Status</span>
+        </div>
+        <div class="track-row">
+          <div>
+            <div class="track-name">Wet-Blue KE-224</div>
+            <div class="track-date">Mombasa → Italy</div>
+          </div>
+          <div class="track-date">Mar 05</div>
+          <div><span class="status-dot" style="background:#f59e0b"></span><span class="status-text" style="color:#f59e0b">Staging</span></div>
+        </div>
+        <div class="track-row">
+          <div>
+            <div class="track-name">Crust KE-225</div>
+            <div class="track-date">Nairobi → China</div>
+          </div>
+          <div class="track-date">Mar 12</div>
+          <div><span class="status-dot" style="background:#4a9eff"></span><span class="status-text" style="color:#4a9eff">Docs</span></div>
+        </div>
+        <div class="track-row">
+          <div>
+            <div class="track-name">Finished KE-226</div>
+            <div class="track-date">Nairobi → UK</div>
+          </div>
+          <div class="track-date">Mar 20</div>
+          <div><span class="status-dot" style="background:#7fb069"></span><span class="status-text" style="color:#7fb069">Ready</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Events -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Live Feed</span>
+        <span class="card-badge badge-green">Real-time</span>
+      </div>
+      <div class="card-body" style="padding: 4px 14px;" id="live-feed">
+        <!-- populated by JS -->
+      </div>
+    </div>
+
+    <!-- Abattoir Status -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Abattoir Capacity</span>
+      </div>
+      <div class="card-body">
+        <div style="margin-bottom: 10px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:3px;">
+            <span class="stat-label">Dagoretti, Nairobi</span>
+            <span class="stat-value gold" style="font-size:11px">87%</span>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" style="width:87%; background:var(--accent)"></div></div>
+        </div>
+        <div style="margin-bottom: 10px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:3px;">
+            <span class="stat-label">Eldoret Municipal</span>
+            <span class="stat-value green" style="font-size:11px">64%</span>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" style="width:64%; background:var(--accent2)"></div></div>
+        </div>
+        <div style="margin-bottom: 10px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:3px;">
+            <span class="stat-label">Mombasa Abattoir</span>
+            <span class="stat-value blue" style="font-size:11px">42%</span>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" style="width:42%; background:var(--accent3)"></div></div>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:3px;">
+            <span class="stat-label">Kisumu Facility</span>
+            <span class="stat-value" style="font-size:11px; color:var(--danger)">91%</span>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" style="width:91%; background:var(--danger)"></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CHAIN VIEW -->
+<div id="tab-chain" class="chain-view">
+  <h2 style="font-family:'Syne',sans-serif; font-size:18px; font-weight:800; margin-bottom:6px; color:var(--accent)">Leather Value Chain — Kenya</h2>
+  <p style="font-size:11px; color:var(--muted); margin-bottom:24px">End-to-end flow from farm to global market</p>
+
+  <div class="chain-flow">
+    <div class="chain-node">
+      <div class="chain-card">
+        <div class="chain-icon">🐄</div>
+        <div class="chain-name">Rural Farmers & Livestock</div>
+        <div class="chain-count">4 responses</div>
+      </div>
+    </div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-node">
+      <div class="chain-card">
+        <div class="chain-icon">🏪</div>
+        <div class="chain-name">Buyers & Sellers</div>
+        <div class="chain-count">2 responses</div>
+      </div>
+    </div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-node">
+      <div class="chain-card">
+        <div class="chain-icon">🚛</div>
+        <div class="chain-name">Livestock Traders</div>
+        <div class="chain-count">0 responses</div>
+      </div>
+    </div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-node">
+      <div class="chain-card">
+        <div class="chain-icon">🏭</div>
+        <div class="chain-name">Slaughterhouses & Abattoirs</div>
+        <div class="chain-count">1 response</div>
+      </div>
+    </div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-node">
+      <div class="chain-card">
+        <div class="chain-icon">📦</div>
+        <div class="chain-name">Hide & Skin Collectors</div>
+        <div class="chain-count">1 response</div>
+      </div>
+    </div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-node">
+      <div class="chain-card">
+        <div class="chain-icon">⚗️</div>
+        <div class="chain-name">Tanners & Processors</div>
+        <div class="chain-count">1 response</div>
+      </div>
+    </div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-node">
+      <div class="chain-card">
+        <div class="chain-icon">👜</div>
+        <div class="chain-name">Leather Goods Producers</div>
+        <div class="chain-count">1 response</div>
+      </div>
+    </div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-node">
+      <div class="chain-card">
+        <div class="chain-icon">✈️</div>
+        <div class="chain-name">Marketers & Exporters</div>
+        <div class="chain-count">1 response</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chain stats grid -->
+  <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; margin-top:32px;">
+    <div class="card">
+      <div class="card-header"><span class="card-title">Farmer Profiles</span></div>
+      <div class="card-body">
+        <div class="stat-row"><span class="stat-label">Avg Herd Size</span><span class="stat-value gold">18</span></div>
+        <div class="stat-row"><span class="stat-label">Cattle Farmers</span><span class="stat-value">62%</span></div>
+        <div class="stat-row"><span class="stat-label">Goat Farmers</span><span class="stat-value">28%</span></div>
+        <div class="stat-row"><span class="stat-label">Camel Farmers</span><span class="stat-value">10%</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Market Data</span></div>
+      <div class="card-body">
+        <div class="stat-row"><span class="stat-label">Weekly Volume</span><span class="stat-value gold">3,200 head</span></div>
+        <div class="stat-row"><span class="stat-label">Avg Price/Cattle</span><span class="stat-value">KES 42K</span></div>
+        <div class="stat-row"><span class="stat-label">Active Markets</span><span class="stat-value green">24</span></div>
+        <div class="stat-row"><span class="stat-label">Traders Registered</span><span class="stat-value">187</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Processing</span></div>
+      <div class="card-body">
+        <div class="stat-row"><span class="stat-label">Hides/Week</span><span class="stat-value blue">810</span></div>
+        <div class="stat-row"><span class="stat-label">Wet-Blue Output</span><span class="stat-value">142 bales</span></div>
+        <div class="stat-row"><span class="stat-label">Crust Output</span><span class="stat-value">34 bales</span></div>
+        <div class="stat-row"><span class="stat-label">Wastage Rate</span><span class="stat-value" style="color:var(--danger)">14%</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Export KPIs</span></div>
+      <div class="card-body">
+        <div class="stat-row"><span class="stat-label">YTD Revenue</span><span class="stat-value gold">KES 42M</span></div>
+        <div class="stat-row"><span class="stat-label">Top Dest.</span><span class="stat-value">Italy</span></div>
+        <div class="stat-row"><span class="stat-label">Shipments</span><span class="stat-value green">28</span></div>
+        <div class="stat-row"><span class="stat-label">Avg Lead Time</span><span class="stat-value">32 days</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PLAYERS VIEW -->
+<div id="tab-players" class="full-view" style="display:none;">
+  <div class="card" style="animation-delay:0s">
+    <div class="card-header">
+      <span class="card-title">🐄 Rural Farmers</span>
+      <span class="card-badge badge-green">4 Surveyed</span>
+    </div>
+    <div class="card-body">
+      <div class="stat-row"><span class="stat-label">Region</span><span class="stat-value" style="font-size:11px">Rift Valley, Central</span></div>
+      <div class="stat-row"><span class="stat-label">Avg Herd</span><span class="stat-value gold">18 cattle</span></div>
+      <div class="stat-row"><span class="stat-label">Primary Challenge</span><span class="stat-value" style="font-size:10px">Market Access</span></div>
+      <div class="stat-row"><span class="stat-label">Survey Time</span><span class="stat-value">8 min avg</span></div>
+    </div>
+  </div>
+  <div class="card" style="animation-delay:0.05s">
+    <div class="card-header">
+      <span class="card-title">🏪 Buyers & Sellers</span>
+      <span class="card-badge badge-gold">2 Surveyed</span>
+    </div>
+    <div class="card-body">
+      <div class="stat-row"><span class="stat-label">Markets Covered</span><span class="stat-value gold">6</span></div>
+      <div class="stat-row"><span class="stat-label">Weekly Volume</span><span class="stat-value">800 head</span></div>
+      <div class="stat-row"><span class="stat-label">Avg Margin</span><span class="stat-value green">8.4%</span></div>
+      <div class="stat-row"><span class="stat-label">Survey Time</span><span class="stat-value">6 min avg</span></div>
+    </div>
+  </div>
+  <div class="card" style="animation-delay:0.1s">
+    <div class="card-header">
+      <span class="card-title">🚛 Livestock Traders</span>
+      <span class="card-badge" style="background:rgba(107,114,128,0.2); color:var(--muted); border:1px solid var(--border)">0 Surveyed</span>
+    </div>
+    <div class="card-body">
+      <div style="text-align:center; padding: 20px 0;">
+        <div style="font-size:28px; margin-bottom:8px;">📋</div>
+        <div style="font-size:11px; color:var(--muted)">No survey responses yet</div>
+        <div style="font-size:9px; color:var(--muted); margin-top:4px">Survey in progress</div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="animation-delay:0.15s">
+    <div class="card-header">
+      <span class="card-title">🏭 Abattoirs</span>
+      <span class="card-badge badge-blue">1 Surveyed</span>
+    </div>
+    <div class="card-body">
+      <div class="stat-row"><span class="stat-label">Daily Capacity</span><span class="stat-value blue">240 head</span></div>
+      <div class="stat-row"><span class="stat-label">Current Load</span><span class="stat-value" style="color:var(--danger)">87%</span></div>
+      <div class="stat-row"><span class="stat-label">Hide Recovery</span><span class="stat-value green">94%</span></div>
+      <div class="stat-row"><span class="stat-label">Survey Time</span><span class="stat-value">9 min avg</span></div>
+    </div>
+  </div>
+  <div class="card" style="animation-delay:0.2s">
+    <div class="card-header">
+      <span class="card-title">📦 Hide Collectors</span>
+      <span class="card-badge badge-gold">1 Surveyed</span>
+    </div>
+    <div class="card-body">
+      <div class="stat-row"><span class="stat-label">Hides/Week</span><span class="stat-value gold">340</span></div>
+      <div class="stat-row"><span class="stat-label">Collection Points</span><span class="stat-value">8</span></div>
+      <div class="stat-row"><span class="stat-label">Avg Grade</span><span class="stat-value green">B+</span></div>
+      <div class="stat-row"><span class="stat-label">Survey Time</span><span class="stat-value">6 min avg</span></div>
+    </div>
+  </div>
+  <div class="card" style="animation-delay:0.25s">
+    <div class="card-header">
+      <span class="card-title">⚗️ Tanners</span>
+      <span class="card-badge badge-blue">1 Surveyed</span>
+    </div>
+    <div class="card-body">
+      <div class="stat-row"><span class="stat-label">Processing Type</span><span class="stat-value" style="font-size:10px">Wet-Blue, Crust</span></div>
+      <div class="stat-row"><span class="stat-label">Monthly Capacity</span><span class="stat-value blue">1,200 hides</span></div>
+      <div class="stat-row"><span class="stat-label">Utilization</span><span class="stat-value gold">72%</span></div>
+      <div class="stat-row"><span class="stat-label">Survey Time</span><span class="stat-value">8 min avg</span></div>
+    </div>
+  </div>
+  <div class="card" style="animation-delay:0.3s">
+    <div class="card-header">
+      <span class="card-title">👜 Goods Producers</span>
+      <span class="card-badge badge-green">1 Surveyed</span>
+    </div>
+    <div class="card-body">
+      <div class="stat-row"><span class="stat-label">Products</span><span class="stat-value" style="font-size:10px">Bags, Shoes, Belts</span></div>
+      <div class="stat-row"><span class="stat-label">Monthly Output</span><span class="stat-value green">420 units</span></div>
+      <div class="stat-row"><span class="stat-label">Local vs Export</span><span class="stat-value">60/40</span></div>
+      <div class="stat-row"><span class="stat-label">Survey Time</span><span class="stat-value">5 min avg</span></div>
+    </div>
+  </div>
+  <div class="card" style="animation-delay:0.35s">
+    <div class="card-header">
+      <span class="card-title">✈️ Exporters</span>
+      <span class="card-badge badge-gold">1 Surveyed</span>
+    </div>
+    <div class="card-body">
+      <div class="stat-row"><span class="stat-label">Key Markets</span><span class="stat-value" style="font-size:10px">EU, China, US</span></div>
+      <div class="stat-row"><span class="stat-label">YTD Shipments</span><span class="stat-value gold">28</span></div>
+      <div class="stat-row"><span class="stat-label">Avg FOB Value</span><span class="stat-value blue">$14,200</span></div>
+      <div class="stat-row"><span class="stat-label">Survey Time</span><span class="stat-value">7 min avg</span></div>
+    </div>
+  </div>
+  <div class="card" style="grid-column:span 3; animation-delay:0.4s">
+    <div class="card-header">
+      <span class="card-title">Total Survey Summary</span>
+      <span class="card-badge badge-green">15 Responses</span>
+    </div>
+    <div class="card-body" style="display:grid; grid-template-columns: repeat(5,1fr); gap:0;">
+      <div style="text-align:center; padding: 16px; border-right: 1px solid var(--border);">
+        <div class="metric-number" style="font-size:32px">15</div>
+        <div class="metric-label">Total Responses</div>
+      </div>
+      <div style="text-align:center; padding: 16px; border-right: 1px solid var(--border);">
+        <div class="metric-number" style="font-size:32px; color:var(--accent2)">8</div>
+        <div class="metric-label">Chain Segments</div>
+      </div>
+      <div style="text-align:center; padding: 16px; border-right: 1px solid var(--border);">
+        <div class="metric-number" style="font-size:32px; color:var(--accent3)">7</div>
+        <div class="metric-label">Min Avg Survey</div>
+      </div>
+      <div style="text-align:center; padding: 16px; border-right: 1px solid var(--border);">
+        <div class="metric-number" style="font-size:32px">4</div>
+        <div class="metric-label">Counties Covered</div>
+      </div>
+      <div style="text-align:center; padding: 16px;">
+        <div class="metric-number" style="font-size:32px; color:var(--accent)">1</div>
+        <div class="metric-label">Pending Segment</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRACKING SIM -->
+<div id="tab-tracking" class="chain-view" style="display:none;">
+  <h2 style="font-family:'Syne',sans-serif; font-size:18px; font-weight:800; margin-bottom:6px; color:var(--accent)">Live Tracking Simulation</h2>
+  <p style="font-size:11px; color:var(--muted); margin-bottom:24px">Real-time movement of livestock & hides across the value chain</p>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+
+    <!-- Livestock tracker -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">🐄 Livestock Movement</span>
+        <span class="card-badge badge-green">Live Sim</span>
+      </div>
+      <div class="card-body" style="padding: 4px 14px;">
+        <div class="track-row header">
+          <span>Animal ID</span>
+          <span>Location</span>
+          <span>Status</span>
+        </div>
+        <div id="livestock-table"></div>
+      </div>
+    </div>
+
+    <!-- Hide tracker -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">📦 Hide Batch Tracking</span>
+        <span class="card-badge badge-gold">Database</span>
+      </div>
+      <div class="card-body" style="padding: 4px 14px;">
+        <div class="track-row header">
+          <span>Batch ID</span>
+          <span>Stage</span>
+          <span>Grade</span>
+        </div>
+        <div id="hide-table"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Database preview -->
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-header">
+      <span class="card-title">📊 Tracking Database Preview</span>
+      <span class="card-badge badge-blue">PostgreSQL Schema</span>
+    </div>
+    <div class="card-body">
+      <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:12px;">
+        <div style="background:#f5f3ef; border-radius:8px; padding:12px; border:1px solid rgba(0,0,0,0.08);">
+          <div style="font-size:9px; color:var(--accent); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px">table: animals</div>
+          <div style="font-size:10px; color:var(--muted); line-height:1.8">
+            id — UUID<br>
+            tag_number — VARCHAR<br>
+            species — ENUM<br>
+            owner_id → farmers<br>
+            birth_date — DATE<br>
+            weight_kg — DECIMAL<br>
+            location_lat — FLOAT<br>
+            location_lng — FLOAT<br>
+            current_stage — ENUM<br>
+            last_updated — TIMESTAMP
+          </div>
+        </div>
+        <div style="background:#f5f3ef; border-radius:8px; padding:12px; border:1px solid rgba(0,0,0,0.08);">
+          <div style="font-size:9px; color:var(--accent2); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px">table: hide_batches</div>
+          <div style="font-size:10px; color:var(--muted); line-height:1.8">
+            id — UUID<br>
+            batch_code — VARCHAR<br>
+            animal_id → animals<br>
+            abattoir_id → facilities<br>
+            collected_at — TIMESTAMP<br>
+            weight_kg — DECIMAL<br>
+            quality_grade — CHAR<br>
+            current_handler — FK<br>
+            stage — ENUM<br>
+            export_manifest — FK
+          </div>
+        </div>
+        <div style="background:#f5f3ef; border-radius:8px; padding:12px; border:1px solid rgba(0,0,0,0.08);">
+          <div style="font-size:9px; color:var(--accent3); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px">table: chain_events</div>
+          <div style="font-size:10px; color:var(--muted); line-height:1.8">
+            id — UUID<br>
+            entity_type — ENUM<br>
+            entity_id — UUID<br>
+            event_type — VARCHAR<br>
+            from_stage — ENUM<br>
+            to_stage — ENUM<br>
+            actor_id → users<br>
+            location_id → facilities<br>
+            price_kes — DECIMAL<br>
+            timestamp — TIMESTAMP
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Movement log -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">⚡ Chain Event Log</span>
+      <span class="card-badge badge-green">Streaming</span>
+    </div>
+    <div class="card-body" style="padding: 4px 14px;" id="event-log" style="max-height:200px; overflow-y:auto">
+    </div>
+  </div>
+</div>
+
+<script>
+// CLOCK
+function updateClock() {
+  document.getElementById('clock').textContent = new Date().toLocaleTimeString('en-KE', {timeZone: 'Africa/Nairobi', hour12: false});
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+// TAB SWITCHING
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('[id^="tab-"]').forEach(t => { t.style.display = 'none'; });
+
+  event.target.classList.add('active');
+  const el = document.getElementById('tab-' + tab);
+  if (tab === 'map') {
+    el.style.display = 'grid';
+  } else if (tab === 'players') {
+    el.style.display = 'grid';
+  } else {
+    el.style.display = 'block';
+  }
+}
+
+// LIVE FEED
+const events = [
+  { time: 'now', text: 'Batch #H-4421 arrived at Eldoret Tannery', tag: 'HIDE COLLECTOR → TANNER' },
+  { time: '2m ago', text: '34 cattle sold at Karatina Market', tag: 'MARKET TRANSACTION' },
+  { time: '5m ago', text: 'Export KE-224 customs clearance started', tag: 'EXPORT' },
+  { time: '11m ago', text: 'New farmer registration: Nakuru County', tag: 'ONBOARDING' },
+  { time: '18m ago', text: 'Dagoretti processed 140 head today', tag: 'ABATTOIR' },
+];
+
+function renderFeed() {
+  const feed = document.getElementById('live-feed');
+  if (!feed) return;
+  feed.innerHTML = events.map(e => `
+    <div class="event-item">
+      <div class="event-time">${e.time}</div>
+      <div>
+        <div class="event-text">${e.text}</div>
+        <span class="event-tag">${e.tag}</span>
+      </div>
+    </div>
+  `).join('');
+}
+renderFeed();
+
+// LIVESTOCK SIM DATA
+const livestock = [
+  { id: 'KE-C-0041', species: 'Cattle', location: 'Karatina Mkt', status: 'In Market', color: '#c8a96e' },
+  { id: 'KE-G-0192', species: 'Goat', location: 'Eldoret Farm', status: 'On Farm', color: '#7fb069' },
+  { id: 'KE-C-0087', species: 'Cattle', location: 'Transit Road', status: 'In Transit', color: '#4a9eff' },
+  { id: 'KE-C-0023', species: 'Cattle', location: 'Dagoretti', status: 'Abattoir', color: '#ef4444' },
+  { id: 'KE-S-0344', species: 'Sheep', location: 'Machakos Mkt', status: 'In Market', color: '#c8a96e' },
+  { id: 'KE-C-0156', species: 'Cattle', location: 'Nanyuki Farm', status: 'On Farm', color: '#7fb069' },
+];
+
+const hideBatches = [
+  { id: 'H-4418', stage: 'Tanning', grade: 'A', color: '#a855f7' },
+  { id: 'H-4419', stage: 'Wet-Blue', grade: 'B+', color: '#4a9eff' },
+  { id: 'H-4420', stage: 'Collection', grade: 'A-', color: '#f59e0b' },
+  { id: 'H-4421', stage: 'Tannery In', grade: 'A', color: '#a855f7' },
+  { id: 'H-4422', stage: 'Crust', grade: 'B', color: '#7fb069' },
+  { id: 'H-4423', stage: 'Finishing', grade: 'A+', color: '#c8a96e' },
+];
+
+function renderTracking() {
+  const lt = document.getElementById('livestock-table');
+  const ht = document.getElementById('hide-table');
+  if (lt) lt.innerHTML = livestock.map(a => `
+    <div class="track-row">
+      <div><div class="track-name">${a.id}</div><div class="track-date">${a.species}</div></div>
+      <div class="track-date">${a.location}</div>
+      <div><span class="status-dot" style="background:${a.color}"></span><span class="status-text" style="color:${a.color}; font-size:9px">${a.status}</span></div>
+    </div>
+  `).join('');
+  if (ht) ht.innerHTML = hideBatches.map(b => `
+    <div class="track-row">
+      <div class="track-name">${b.id}</div>
+      <div><span class="status-dot" style="background:${b.color}"></span><span style="font-size:9px; color:${b.color}">${b.stage}</span></div>
+      <div><span class="card-badge badge-gold" style="font-size:9px">${b.grade}</span></div>
+    </div>
+  `).join('');
+}
+renderTracking();
+
+// EVENT LOG SIM
+const chainEvents = [
+  'KE-C-0087 transitioned: ON FARM → IN TRANSIT',
+  'Batch H-4421 quality graded: A',
+  'Export KE-225 documents uploaded',
+  'Farmer James Kamau updated herd to 22 cattle',
+  'Dagoretti capacity alert: 87% → monitoring',
+  'New market day confirmed: Nakuru Mar 04',
+  'Hide H-4416 exported to Mombasa port',
+  'Tannery Eldoret confirmed 142 wet-blue bales',
+];
+
+let evtIdx = 0;
+function appendEvent() {
+  const log = document.getElementById('event-log');
+  if (!log) return;
+  const now = new Date().toLocaleTimeString('en-KE', { timeZone: 'Africa/Nairobi', hour12: false });
+  const div = document.createElement('div');
+  div.className = 'event-item';
+  div.innerHTML = `
+    <div class="event-time">${now}</div>
+    <div class="event-text">${chainEvents[evtIdx % chainEvents.length]}</div>
+  `;
+  log.insertBefore(div, log.firstChild);
+  if (log.children.length > 10) log.removeChild(log.lastChild);
+  evtIdx++;
+}
+setInterval(appendEvent, 3000);
+
+// MAP LAYER TOGGLE
+function toggleHeatmap(layer) {
+  document.querySelectorAll('.map-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  if (window.currentLayer) {
+    window.currentLayer = layer;
+    updateHeatmap(layer);
+  }
+}
+
+function focusLayer(layer) {
+  if (window.map) {
+    const centers = {
+      farmers: { lat: 0.52, lng: 35.27 },
+      abattoirs: { lat: -1.286, lng: 36.817 },
+      buyers: { lat: 0.28, lng: 37.45 },
+    };
+    const c = centers[layer] || { lat: -0.023, lng: 37.906 };
+    window.map.panTo(c);
+    window.map.setZoom(8);
+  }
+}
+
+function setHeatType(type) {
+  document.querySelectorAll('.heat-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  if (window.heatmap) updateHeatData(type);
+}
+
+// GOOGLE MAPS
+window.gm_authFailure = function() {
+  var el = document.getElementById('map');
+  if (el) el.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:12px;background:#f9f8f6;"><div style="font-size:36px">⚠️</div><div style="font-family:monospace;font-size:12px;color:#6b7280;text-align:center;line-height:2;">API key authorization error.<br>Enable Maps JS API + Visualization<br>in Google Cloud Console,<br>and allow this domain.</div></div>';
+};
+
+window.initMap = function() {
+  const map = new google.maps.Map(document.getElementById('map'), {
+    center: { lat: -0.023, lng: 37.906 },
+    zoom: 6,
+    styles: [
+      { elementType: 'geometry', stylers: [{ color: '#eae8e3' }] },
+      { elementType: 'labels.text.fill', stylers: [{ color: '#5a5a52' }] },
+      { elementType: 'labels.text.stroke', stylers: [{ color: '#f5f3ef' }] },
+      { featureType: 'administrative', elementType: 'geometry', stylers: [{ color: '#d4d0c8' }] },
+      { featureType: 'administrative.country', elementType: 'geometry.stroke', stylers: [{ color: '#b0a898' }] },
+      { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#ffffff' }] },
+      { featureType: 'road', elementType: 'geometry.stroke', stylers: [{ color: '#dedad4' }] },
+      { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#b8d4e8' }] },
+      { featureType: 'landscape', elementType: 'geometry', stylers: [{ color: '#eae8e3' }] },
+      { featureType: 'poi', elementType: 'geometry', stylers: [{ color: '#dff0d8' }] },
+      { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#c8e6c0' }] },
+    ],
+    disableDefaultUI: true,
+    zoomControl: true,
+  });
+  window.map = map;
+
+  // Kenya heatmap points (farmer density)
+  const heatmapData = [
+    { location: new google.maps.LatLng(0.52, 35.27), weight: 10 },   // Eldoret
+    { location: new google.maps.LatLng(-1.286, 36.817), weight: 9 },  // Nairobi
+    { location: new google.maps.LatLng(-0.1, 37.08), weight: 8 },     // Thika
+    { location: new google.maps.LatLng(-0.4, 36.95), weight: 7 },     // Limuru
+    { location: new google.maps.LatLng(0.28, 37.45), weight: 9 },     // Nyeri
+    { location: new google.maps.LatLng(-0.7, 36.43), weight: 7 },     // Naivasha
+    { location: new google.maps.LatLng(1.07, 34.75), weight: 8 },     // Bungoma
+    { location: new google.maps.LatLng(-0.1, 34.75), weight: 6 },     // Kisumu
+    { location: new google.maps.LatLng(-4.05, 39.67), weight: 8 },    // Mombasa
+    { location: new google.maps.LatLng(-1.0, 37.08), weight: 5 },     // Machakos
+    { location: new google.maps.LatLng(0.45, 36.06), weight: 7 },     // Nakuru
+    { location: new google.maps.LatLng(1.74, 41.15), weight: 9 },     // Garissa
+    { location: new google.maps.LatLng(-0.67, 39.66), weight: 6 },    // Malindi
+    { location: new google.maps.LatLng(3.1, 35.6), weight: 8 },       // Lodwar
+    { location: new google.maps.LatLng(-1.54, 37.26), weight: 5 },    // Kitui
+  ];
+
+  const heatmap = new google.maps.visualization.HeatmapLayer({
+    data: heatmapData,
+    map: map,
+    radius: 60,
+    opacity: 0.75,
+    gradient: [
+      'rgba(0,0,0,0)',
+      'rgba(78,140,58,0.3)',
+      'rgba(78,140,58,0.6)',
+      'rgba(160,120,64,0.8)',
+      'rgba(220,38,38,1)',
+    ],
+  });
+  window.heatmap = heatmap;
+  window.heatmapData = heatmapData;
+  window.currentLayer = 'all';
+
+  // Markers
+  const locations = [
+    { pos: { lat: -1.286, lng: 36.817 }, label: 'Dagoretti Abattoir', color: '#ef4444', type: 'abattoir' },
+    { pos: { lat: 0.52, lng: 35.27 }, label: 'Eldoret Tannery', color: '#a855f7', type: 'tannery' },
+    { pos: { lat: -4.05, lng: 39.67 }, label: 'Mombasa Export Port', color: '#4a9eff', type: 'export' },
+    { pos: { lat: 0.28, lng: 37.45 }, label: 'Karatina Market', color: '#c8a96e', type: 'market' },
+    { pos: { lat: 0.45, lng: 36.06 }, label: 'Nakuru Market', color: '#c8a96e', type: 'market' },
+    { pos: { lat: 1.74, lng: 41.15 }, label: 'Garissa Cattle Fair', color: '#c8a96e', type: 'market' },
+  ];
+
+  locations.forEach(loc => {
+    const marker = new google.maps.Marker({
+      position: loc.pos,
+      map: map,
+      title: loc.label,
+      icon: {
+        path: google.maps.SymbolPath.CIRCLE,
+        scale: 8,
+        fillColor: loc.color,
+        fillOpacity: 0.9,
+        strokeColor: 'rgba(255,255,255,0.3)',
+        strokeWeight: 1.5,
+      },
+    });
+
+    const infoWindow = new google.maps.InfoWindow({
+      content: `<div style="background:#ffffff; color:#1a1a18; padding:10px 14px; border-radius:8px; font-family:monospace; font-size:11px; min-width:140px; border:1px solid rgba(0,0,0,0.1); box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+        <div style="color:${loc.color}; font-weight:700; margin-bottom:4px">${loc.label}</div>
+        <div style="color:#6b7280; text-transform:uppercase; font-size:9px; letter-spacing:0.08em">${loc.type}</div>
+      </div>`,
+    });
+
+    marker.addListener('click', () => infoWindow.open(map, marker));
+  });
+};
+
+function updateHeatData(type) {
+  // Shift weights based on type
+  const base = window.heatmapData;
+  const shifted = base.map((p, i) => ({
+    location: p.location,
+    weight: type === 'activity' ? (i % 3 === 0 ? p.weight * 1.5 : p.weight * 0.5)
+           : type === 'hides' ? (i % 2 === 0 ? p.weight * 0.8 : p.weight * 1.3)
+           : p.weight
+  }));
+  window.heatmap.setData(shifted);
+}
+
+function updateHeatmap(layer) {
+  // Simple filter by toggling heatmap radius
+  const radii = { all: 60, farmers: 80, abattoirs: 40, markets: 50, tanneries: 35 };
+  if (window.heatmap) window.heatmap.set('radius', radii[layer] || 60);
+}
+</script>
+
+<script>
+(function() {
+  var s = document.createElement('script');
+  s.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyCg3hIAiOmZZgqCRcf60DOLopfiZv5fVAE&libraries=visualization&callback=initMap&loading=async';
+  s.async = true;
+  s.defer = true;
+  s.onerror = function() {
+    var el = document.getElementById('map');
+    if (el) el.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:12px;background:#f5f3ef;"><div style="font-size:32px">🗺️</div><div style="font-family:monospace;font-size:12px;color:#6b7280;text-align:center;line-height:1.8;">Map could not load.<br>Check API key restrictions<br>in Google Cloud Console.</div></div>';
+  };
+  document.head.appendChild(s);
+})();
+</script>
+
+</body>
+</html>
